@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+  color: #f1f1f1;
+  padding: 20px;
+}
+
+.game-container {
+  text-align: center;
+  background: #26263f;
+  padding: 22px 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  max-width: 360px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #b8b8cc;
+  margin-bottom: 18px;
+}
+
+.status-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  color: #ffd166;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 280px;
+  margin: 0 auto 20px;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;
+  background: #3a3a5c;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+  user-select: none;
+}
+
+.tile:hover:not(.revealed) {
+  background: #4b4b78;
+  transform: scale(1.05);
+}
+
+.tile.revealed {
+  cursor: default;
+  transform: scale(1);
+}
+
+.tile.safe {
+  background: #2f8f5b;
+}
+
+.tile.bomb {
+  background: #c0392b;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.restart-btn, .overlay-content button {
+  background: #5b5be0;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.restart-btn:hover, .overlay-content button:hover {
+  background: #4747c4;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.overlay-content {
+  background: #26263f;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 340px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.overlay-content.death-content {
+  background: #1a0000;
+  border: 1px solid #5c0000;
+}
+
+.overlay-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.overlay-content.death-content h2 {
+  font-size: 2.4rem;
+  letter-spacing: 3px;
+  color: #ff3b3b;
+  text-transform: uppercase;
+  animation: pulseText 1.1s ease-in-out infinite;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255,59,59,0.6); }
+  50% { opacity: 0.75; text-shadow: 0 0 22px rgba(255,59,59,0.9); }
+}
+
+.overlay-content p {
+  color: #d0d0e0;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+}
+
+/* Frozen grid look after death */
+.grid.frozen .tile {
+  pointer-events: none;
+  filter: grayscale(0.5) brightness(0.7);
+}
+
+.grid.frozen .tile.bomb {
+  filter: none;
+}

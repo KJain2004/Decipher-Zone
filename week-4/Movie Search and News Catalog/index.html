@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CineFind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="gate">
+  <div class="card">
+    <div class="brand marquee">🎬 CineFind</div>
+    <p>This app pulls live data from The Movie Database (TMDB). Paste in a free TMDB API
+      <strong style="color:var(--text)">Read Access Token (v4 auth)</strong> to get started — it's stored only in
+      a cookie in your browser.</p>
+    <div class="input-row">
+      <input id="keyInput" type="password" placeholder="Paste TMDB API token" />
+    </div>
+    <button class="primary marquee" id="saveKeyBtn">Start browsing</button>
+    <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">Don't have a key? Get one free from TMDB →</a>
+  </div>
+</div>
+
+
+<div id="app" class="hidden">
+  <header>
+    <div class="sprockets" id="sprockets"></div>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand marquee">🎬 CineFind</div>
+        <button id="changeKeyBtn">Change API key</button>
+      </div>
+      <div class="search-row">
+        <span>🔍</span>
+        <input id="searchInput" placeholder="Search for a movie…" />
+        <button id="clearSearchBtn" class="hidden">✕</button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="errorBanner" class="hidden"></div>
+    <div id="emptyState" class="empty-state hidden"></div>
+    <div id="grid" class="grid"></div>
+    <div id="loadMoreWrap" class="hidden">
+      <button id="loadMoreBtn" class="marquee">Load more</button>
+    </div>
+  </main>
+</div>
+
+
+<div id="modalOverlay" class="hidden">
+  <div id="modalBox"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find the Bomb</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <h1>💣 Find the Bomb</h1>
+    <p class="subtitle">Click tiles to reveal them. One of them is hiding a bomb — find it and it's game over! Survive all your attempts without hitting it (or clear the whole board) to win.</p>
+
+    <div class="status-bar">
+      <span id="status">Good luck!</span>
+      <span id="attempts">Attempts left: 8</span>
+      <span id="score">Safe tiles found: 0</span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <button id="restartBtn" class="restart-btn">Restart Game</button>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 id="overlayTitle"></h2>
+      <p id="overlayText"></p>
+      <button id="overlayBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
