@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCart Landing Page</title>
+    <meta name="description" content="A modern and responsive ecommerce landing page with theme support." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <a class="brand" href="#">NovaCart</a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span class="toggle-icon">☀️</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow">Launch faster with a smarter storefront</p>
+          <h1>Turn clicks into customers with a polished shopping experience.</h1>
+          <p class="hero-text">
+            Build trust, boost conversions, and delight buyers with a premium storefront designed for modern ecommerce brands.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#pricing">Get Started</a>
+            <a class="button secondary" href="#features">Explore Features</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="store preview">
+          <div class="card-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="card-body">
+            <div class="mock-product"></div>
+            <div>
+              <h3>Summer Essentials</h3>
+              <p>Fast shipping, beautiful bundles, and repeat customers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Why teams choose NovaCart</p>
+          <h2>Everything you need to scale your online store.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Lightning-fast pages</h3>
+            <p>Optimized layouts that keep shoppers engaged from first click to checkout.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Built-in analytics</h3>
+            <p>Understand customer behavior with clear insights and conversion-focused dashboards.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Flexible integrations</h3>
+            <p>Connect your favorite tools for email, reviews, subscriptions, and inventory.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Mobile-ready design</h3>
+            <p>Responsive experiences that look beautiful on phones, tablets, and desktops.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="pricing" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Simple pricing</p>
+          <h2>Choose a plan that grows with your business.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Starter</h3>
+            <p class="price">$19<span>/mo</span></p>
+            <ul>
+              <li>1 storefront</li>
+              <li>Basic analytics</li>
+              <li>Email support</li>
+            </ul>
+            <a class="button secondary" href="#contact">Start Free</a>
+          </article>
+          <article class="pricing-card featured">
+            <h3>Growth</h3>
+            <p class="price">$49<span>/mo</span></p>
+            <ul>
+              <li>Unlimited products</li>
+              <li>Advanced insights</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="button primary" href="#contact">Choose Growth</a>
+          </article>
+          <article class="pricing-card">
+            <h3>Scale</h3>
+            <p class="price">$99<span>/mo</span></p>
+            <ul>
+              <li>Multi-brand support</li>
+              <li>Automation tools</li>
+              <li>Dedicated onboarding</li>
+            </ul>
+            <a class="button secondary" href="#contact">Talk to Sales</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-content">
+        <div>
+          <h2>Ready to launch?</h2>
+          <p>Let’s build an online experience your customers will remember.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="name" placeholder="Your name" />
+          <input type="email" name="email" placeholder="Your email" />
+          <button type="submit">Contact Us</button>
+        </form>
+      </div>
+    </footer>
+
+    <div class="cookie-banner" id="cookieBanner">
+      <p>We use cookies to improve your browsing experience and remember your theme preference.</p>
+      <div class="banner-actions">
+        <button class="button secondary" id="declineCookies" type="button">Decline</button>
+        <button class="button primary" id="acceptCookies" type="button">Accept</button>
+      </div>
+    </div>
+
+    <div class="toast" id="formToast" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
