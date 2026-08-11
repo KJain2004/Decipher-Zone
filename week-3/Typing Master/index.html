@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>⌨️ Typing Speed Master</h1>
+            <p>Improve your typing speed & accuracy</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="card">
+                <h3>⏱ Time</h3>
+                <p id="time">60s</p>
+            </div>
+            <div class="card">
+                <h3>⚡ WPM</h3>
+                <p id="wpm">0</p>
+            </div>
+            <div class="card">
+                <h3>🎯 Accuracy</h3>
+                <p id="accuracy">100%</p>
+            </div>
+        </div>
+
+        <!-- Typing Text Display -->
+        <div class="text-display" id="textDisplay"></div>
+
+        <!-- Input Box -->
+        <textarea placeholder="Start typing here..." id="inputBox"></textarea>
+
+        <!-- Button -->
+        <button class="start-btn">Start Test</button>
+
+        <!-- Result -->
+        <div class="result">
+            <p id="resultText">Your Performance will appear here</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

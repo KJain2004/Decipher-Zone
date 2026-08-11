@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier — Resume Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark" id="brand-mark">R</div>
+      <div>
+        <div class="brand-text">Dossier</div>
+        <div class="brand-sub">Resume Builder</div>
+      </div>
+    </div>
+
+    <div class="completeness">
+      <div class="completeness-label">
+        <span>Case file</span>
+        <span class="pct" id="pct-label">0% complete</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="sync-dot"></span>
+      <span class="sync-label">Live preview</span>
+      <button class="print-btn secondary-btn" onclick="downloadAsPng()">⬇ PNG</button>
+      <button class="print-btn secondary-btn" onclick="downloadAsPdf()">⬇ PDF</button>
+      <button class="print-btn" onclick="handlePrint()">⇓ Print</button>
+    </div>
+  </div>
+
+  <div class="workspace" id="workspace">
+
+    <!-- Customize -->
+    <div class="section">
+      <div class="section-eyebrow">Customize</div>
+      <label>Accent color</label>
+      <div class="swatches" id="swatches"></div>
+      <label>Preview density</label>
+      <div class="segmented" id="density-toggle">
+        <button data-density="comfortable" class="active" onclick="setDensity('comfortable')">Comfortable</button>
+        <button data-density="compact" onclick="setDensity('compact')">Compact</button>
+      </div>
+    </div>
+
+    <!-- Personal -->
+    <div class="section">
+      <div class="section-eyebrow">Personal Details</div>
+      <div class="field-row">
+        <div><label>Full name</label><input type="text" id="p-name" placeholder="Khushi Sharma" oninput="updatePersonal('name', this.value)"></div>
+        <div><label>Target title</label><input type="text" id="p-title" placeholder="Frontend Developer" oninput="updatePersonal('title', this.value)"></div>
+      </div>
+      <div class="field-row">
+        <div><label>Email</label><input type="email" id="p-email" placeholder="you@email.com" oninput="updatePersonal('email', this.value)"></div>
+        <div><label>Phone</label><input type="tel" id="p-phone" placeholder="+91 98765 43210" oninput="updatePersonal('phone', this.value)"></div>
+      </div>
+      <div class="field-row">
+        <div><label>Location</label><input type="text" id="p-location" placeholder="Jaipur, India" oninput="updatePersonal('location', this.value)"></div>
+        <div><label>LinkedIn / Portfolio</label><input type="text" id="p-link" placeholder="linkedin.com/in/you" oninput="updatePersonal('link', this.value)"></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="section">
+      <div class="section-eyebrow">Summary</div>
+      <textarea id="p-summary" maxlength="600" placeholder="A short 2-3 line pitch about who you are and what you're looking for..." oninput="updatePersonal('summary', this.value)"></textarea>
+      <div class="char-count" id="summary-count">0 / 500</div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-eyebrow">Experience</div>
+      <div id="experience-list"></div>
+      <button class="add-btn" onclick="addExperience()">+ Add Experience</button>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-eyebrow">Education</div>
+      <div id="education-list"></div>
+      <button class="add-btn" onclick="addEducation()">+ Add Education</button>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-eyebrow">Skills</div>
+      <div class="skill-input-row">
+        <input type="text" id="skill-input" placeholder="e.g. React.js — press Enter" onkeydown="if(event.key==='Enter'){event.preventDefault();addSkill();}">
+        <button onclick="addSkill()">Add</button>
+      </div>
+      <div class="chip-list" id="skills-form"></div>
+    </div>
+  </div>
+
+  <div class="preview-stage">
+    <div class="preview-toolbar">
+      <button class="zoom-btn" onclick="adjustZoom(-0.1)">−</button>
+      <span class="zoom-label" id="zoom-label">100%</span>
+      <button class="zoom-btn" onclick="adjustZoom(0.1)">+</button>
+    </div>
+    <div class="paper-scale" id="paper-scale">
+      <div class="paper" id="paper"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
